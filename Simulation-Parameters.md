@@ -4,10 +4,10 @@ All the options are in the form of `key=value`. The usually convention is: if th
 
 Some of the rules are:
 
-* Array values are preferred to be embraced by []
-* string are embraced by double or single quotes ('' or "").
-* A line ended with \ will be concatenated with the next line.
-* Anything after comment string # will be ignored during reading.
+    Array values are preferred to be embraced by []
+    string are embraced by double or single quotes ('' or "").
+    A line ended with \ will be concatenated with the next line.
+    Anything after comment string # will be ignored during reading.
 The config `key=value` can be specified multiple times for any key, in which case the latter value will override the previous value. The software will complain and abort if any `key=value` pair is not understood or required but not provided.
 
 The recommended way to organize config files for a specific problem is to keep a baseline `.conf` file in `config/maos` sub-folder in the source folder that specify all the necessary `key=value` entries through optionally including other `.conf` files. The default entry is `default.conf` unless `-c file.conf` switch is supplied in the command line.
