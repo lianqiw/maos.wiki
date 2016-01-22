@@ -1,0 +1,71 @@
+All user modifiable options are configured through these config files with suffix `.conf`. The supplied default setup files are stored in sub-folder `config/maos`. The config files are organized in a modular way. One `.conf` file can include another `.conf` file with `include=”filename.conf”`. Most of the `.conf` files in `config/maos` file are self-documented with inline comment.
+
+All the options are in the form of `key=value`. The usually convention is: if the entry in `parms` called `parms->wfs.thetax`, the entry in `.conf` file will be in the form `wfs.thetax=value`.
+
+Some of the rules are:
+
+* Array values are preferred to be embraced by []
+* string are embraced by double or single quotes ('' or "").
+* A line ended with \ will be concatenated with the next line.
+* Anything after comment string # will be ignored during reading.
+The config `key=value` can be specified multiple times for any key, in which case the latter value will override the previous value. The software will complain and abort if any `key=value` pair is not understood or required but not provided.
+
+The recommended way to organize config files for a specific problem is to keep a baseline `.conf` file in `config/maos` sub-folder in the source folder that specify all the necessary `key=value` entries through optionally including other `.conf` files. The default entry is `default.conf` unless `-c file.conf` switch is supplied in the command line.
+
+Embed the overriding options in the command line (embrace it with quote if the option contains spaces, like arrays) or put in one or multiple overriding file (in the simulation folder, not inside `-c config/maos`) to override the values you want to change from the baseline.
+
+The `.conf` files in the `config/maos` folder are only modified during code development and should not be modified by the end user. Use overriding `.conf` files in simulation folders or embed configurations in the command line to modify the values.
+
+In the `config/maos` sub-folder in the source folder, there are a few envelop `.conf` files that is complete for each configuration:
+
+    nfiraos.conf #for NFIRAOS mcao simulations,
+    mcao_ngs.conf #for NGS mcao simulations
+    scao_lgs.conf #for single conjugate LGS simulation
+    scao_ngs.conf #for single conjugate NGS simulation.
+Each of this file include a few other .conf files by specifying include=filename.conf, for example, all these baseline .conf files include the following common .conf files that is independent on the simulation mode or geometry.
+
+    sim.conf to specify general simulation parameters such as loop gain, number of time steps, etc,
+    recon.conf to specify reconstruction parameters in closed loop,
+    dbg.conf to specify debugging parameters.
+
+The following list the exclusive .conf files used to specified particular set of configurations. Each group should only appear once.
+
+    atm_*.conf: set to a different preconfigured turbulence profile.
+    dm_*.conf: set deformable mirror configuration.
+    fov_*.conf: set the science FoV.
+    wfs_*.conf: set the wfs type (excludes wfs_common.conf)
+
+For example, the baseline configuration for TMT MCAO system nfiraos.conf includes atm_mk13n50p.conf to specify MK13N median seeing turbulence profile, dm_dual.conf to specify dual DM system, wfs_lgs_ttf_tt.conf to specify WFS configuration as LGS WFS plus TTF NGS WFS plus TT NGS WFS, fov_iris.conf to specify the science FoV as simpson weighting on 3x3 points in the square FoV.
+
+We can optionally setup one or more surfaces that can cover science fields or wavefront sensors. Put the list of surface .bin files in key surf. Each surface file must contain a 2-d array of the OPD with a header specifying the following keys:
+
+     dx  the sampling in x direction (first dimension).
+     dy  the sampling in y direction (second dimension).
+     ox  the origin in x direction.
+     oy  the origin in y direction.
+     h   the height conjugation of this surface
+     vx  the frozen flow wind speed along x of this surface (0 for static)
+     vy  the frozen flow wind speed along y of this surface (0 for static)
+
+Use the write mex routine or writebin.m to write the bin file:
+
+    write(OPD, header, 'file.bin')
+
+The amplitude map of the telescope can be specified with aper.fnamp=aper.bin with a similar data format, with OPD replaced by amplitude map between 0 and 1.
+
+We can also setup one or more tilted M3 surfaces that are common to science fields and wavefront sensors. Put the list of surface files in key tsurf. Each surface file must contain a 2-d array with a header specifying the following keys:
+
+    dx    the sampling in x direction (first dimension).
+    dy    the sampling in y direction (second dimension).
+    ox    the origin in x direction.
+    oy    the origin in y direction.
+    txdeg the x tilt angle in degrees wrt beam (90 is perp)
+    tydeg the y tilt angle in degrees wrt beam (90 is perp)
+    ftel  the telescope effective focal length
+    fexit the distance between the exit pupil and the focus
+    fsurf the distance between the center of the M3 surface and the focus.
+Example: NFIRAOS Shows the example configuration file for NFIRAOS.
+
+Example: SCAO NGS shows the example configuration file of a single conjugate NGS system.
+
+Example: SCAO LGS shows the example configuration file of a single conjugate LGS system.
