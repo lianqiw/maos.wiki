@@ -25,7 +25,7 @@ There are two idl scripts in the sub-folder script. They are readbin.pro for rea
 There will be several files created during simulation in the result folder. The number after underscore _ is the seed. For example, with seed 1 the following files are produced. Read in these files using provided mex function read in MATLAB. Notice that the suffix .bin or .bin.gz has been removed. You do not need to add the suffix when use read.
 
 * `Res_1`: A binary file containing a cell array that include the main results. i.e. `res=read('Res_1')`;
-    * `res{1}` contains the open loop wavefront variance (WFV in units of $m^2$) in row vectors. The rows are
+    * `res{1}` contains the open loop wavefront variance (WFV in units of m<sup>2</sup>) in row vectors. The rows are
         * Piston removed WFV
         * WFV in tip/tilt modes
         * Piston/tip/tilt removed WFV
@@ -45,8 +45,8 @@ There will be several files created during simulation in the result folder. The 
 * `Resclemp_1`: (Only in split tomography) LGS/TT/NGS mode wavefront error for each direction.
 * `RescleNGSm_1`: (Only in split tomography) contains a row vector array of either the residual NGS modes (in radian like unit) or the applied NGS mode correction if ideal NGS mode correction is made. Mainly used to save the ideal NGS modes applied in skycoverage pre-simulation.
 * `maos_975.conf`: The final effective arrays of the configurations for MAOS run with PID 975. Can be used to reproduce the simulation or check the configurations. Lines begin with # are defaults configurations while the rest have been overriden.
-* `sanea_sim_1`: When wavefront sensors are running in physical optics mode, the average gradinet measurement error for that wavefront sensor is saved (in order) in a cell in this file. Each cell is a column vector with elements twice the number of subaperture. The first half is for x (or radial) gradient, and the second half is for y (or azimuthal) gradient. They are in units of $rad^2$.
-* `evlpsfcl_1`: When evl.psfmean is 1, contains the time averaged science closed loop psf. if is a cell array of $n_{wvl}\times n_{evl}$. Each cell contains a center cut of the science PSF.
+* `sanea_sim_1`: When wavefront sensors are running in physical optics mode, the average gradinet measurement error for that wavefront sensor is saved (in order) in a cell in this file. Each cell is a column vector with elements twice the number of subaperture. The first half is for x (or radial) gradient, and the second half is for y (or azimuthal) gradient. They are in units of rad<sup>2</sup>.
+* `evlpsfcl_1`: When evl.psfmean is 1, contains the time averaged science closed loop psf. if is a cell array of n<sub>wvl</sub>x n<sub>evl</sub>. Each cell contains a center cut of the science PSF.
 * `evlpsfdl_1`: diffraction limited, PSF.
 * `evlpsfol_1`: frame and field averaged open loop science PSF.
 * `evlpsfhist_1_ievlx`: When evl.psfhist is 1, each of these files contains the time history of the complex PSF of evaluation direction x.
