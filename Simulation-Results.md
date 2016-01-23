@@ -24,20 +24,20 @@ There are two idl scripts in the sub-folder script. They are readbin.pro for rea
 
 There will be several files created during simulation in the result folder. The number after underscore _ is the seed. For example, with seed 1 the following files are produced. Read in these files using provided mex function read in MATLAB. Notice that the suffix .bin or .bin.gz has been removed. You do not need to add the suffix when use read.
 
-* `Res_1`: A binary file containing a cell array that include the main results. i.e. res=read('Res_1');
-    * `res{1} contains the open loop wavefront variance (WFV in units of $m^2$) in row vectors. The rows are
-        * `Piston removed WFV
-        * `WFV in tip/tilt modes
-        * `Piston/tip/tilt removed WFV
-    * `res{2} contains the residual wavefront variance after the tomography phase screen is directly applied as the correction in open loop mode. Empty if evl.tomo is zero.
-    * `res{3} contains the closed loop wavefront variance in row vectors. The rows are
-        * `Piston removed WFV
-        * `WVF in tip/tilt modes
-        * `Piston/tip/tilt removed WFV
-    * `res{4} (Only in split tomography) contains the closed loop wavefront variance. The rows are
-        * `WFV in LGS contains modes
-        * `WFV in NGS Tip/Tilt modes
-        * `WFV in NGS modes (includeing Tip/Tilt and additional modes controlled by NGS (On-Instrument WFS)
+* `Res_1`: A binary file containing a cell array that include the main results. i.e. `res=read('Res_1')`;
+    * `res{1}` contains the open loop wavefront variance (WFV in units of $m^2$) in row vectors. The rows are
+        * Piston removed WFV
+        * WFV in tip/tilt modes
+        * Piston/tip/tilt removed WFV
+    * `res{2}` contains the residual wavefront variance after the tomography phase screen is directly applied as the correction in open loop mode. Empty if evl.tomo is zero.
+    * `res{3}` contains the closed loop wavefront variance in row vectors. The rows are
+        * Piston removed WFV
+        * WVF in tip/tilt modes
+        * Piston/tip/tilt removed WFV
+    * `res{4}` (Only in split tomography) contains the closed loop wavefront variance. The rows are
+        * WFV in LGS contains modes
+        * WFV in NGS Tip/Tilt modes
+        * WFV in NGS modes (includeing Tip/Tilt and additional modes controlled by NGS (On-Instrument WFS)
 * `Resolep_1`: Open loop wavefront variance for each science field point. Each cell represent a science field point. The format is similar to res{1} above.
 * `Resolmp_1`: Open loop wavefront Zernike (not normalized wrt radius) modes defined on not-normalized coordinate on the aperture. The format is similar as Resolep_1
 * `Resclep_1`: Closed loop wavefront variance for each science field point, in the same format as Resolep_1
