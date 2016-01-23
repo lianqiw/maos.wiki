@@ -11,7 +11,7 @@ Multi-Thread Adaptive Optics Simulator (MAOS) is a end-to-end adaptive optics sy
 * [[Programming Guidelines]]
 * [[Profiling MAOS]]
 * [[C Fundementals]]
-* [[AO4ELT2 Paper on MAOS]]
+* [AO4ELT2 Paper on MAOS](https://github.com/downloads/lianqiw/files/maos_gpu.pdf)
 
 Some benchmarking results using the TMT NFIRAOS (30 m aperture, 6 LGS, dual order 60x60 DM):
 
