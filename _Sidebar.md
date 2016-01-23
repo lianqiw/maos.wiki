@@ -9,4 +9,4 @@
 * [[Programming Guidelines]]
 * [[Profiling MAOS]]
 * [[C Fundementals]]
-* [[AO4ELT2 Paper on MAOS]]
+* [AO4ELT2 Paper on MAOS](https://github.com/downloads/lianqiw/files/maos_gpu.pdf)
