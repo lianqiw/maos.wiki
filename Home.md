@@ -20,6 +20,9 @@ Some benchmarking results using the TMT NFIRAOS (30 m aperture, 6 LGS, dual orde
 * Intel Core i7-2600 at 3.4 Ghz: 1.67s per time step with 8 hyper threads (4 physical cores).
 * Nvidia GTX 580 GPU: 0.2s per time step
 * 8x Nvidia GTX 580 GPU: 0.03s per time step
+
 Author
-Lianqi Wang lianqiw@gmail.com at TMT Corporation www.tmt.org
+
+Lianqi Wang at TMT Corporation (www.tmt.org)
+
 The source code can be obtained in http://github.com/lianqiw/maos
