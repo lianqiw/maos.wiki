@@ -1,17 +1,8 @@
-Multi-Thread Adaptive Optics Simulator (MAOS) is a end-to-end adaptive optics system simulator. It has the capability to simulate all kinds of astronominal adaptive optics systems, including conventional single conjugate AO (SCAO), multi-conjugate AO (MCAO), laser tomography AO (LTAO), multi-object AO (MOAO), and ground layer AO (GLAO).
+The Multi-Thread Adaptive Optics Simulator (MAOS) is a time domain end-to-end adaptive optics system simulator. It has the capability of simulating most astronomical adaptive optics systems, such as conventional single conjugate AO (SCAO), multi-conjugate AO (MCAO), laser tomography AO (LTAO), multi-object AO (MOAO), and ground layer AO (GLAO). 
 
-* [[Introduction]]
-* [[Compile the Code]]
-* [[Running simulations]]
-* [[Simulation Parameters]]
-* [[Misregistration]]
-* [[Simulation Results]]
-* [[Geometry Data]]
-* [[Telemetry Data]]
-* [[Programming Guidelines]]
-* [[Profiling MAOS]]
-* [[C Fundementals]]
-* [AO4ELT2 Paper on MAOS](https://github.com/downloads/lianqiw/files/maos_gpu.pdf)
+See the [[Introduction]] page and the [AO4ELT2 Paper on MAOS](https://github.com/downloads/lianqiw/files/maos_gpu.pdf) for an overview of MAOS. The user can either [[Compile the Code]] or [download](https://github.com/lianqiw/maos/releases) precompiled binaries for Linux, Mac, or Windows.  [[Running simulations]] are done via command line after [[Simulation Parameters]] are prepared. [[Misregistration]] of the DM and WFS can be simulated. The [[Simulation Results]] are saved into the output folder, including [[Geometry Data]], and [[Telemetry Data]]. 
+
+In order to develop new functionality or fix bugs in MAOS, please follow the [[Programming Guidelines]]. [[C Fundementals]] gives an incomplete introduction to array and pointers in C. The performance can be improved by [[Profiling MAOS]]. 
 
 Some benchmarking results using the TMT NFIRAOS (30 m aperture, 6 LGS, dual order 60x60 DM):
 
