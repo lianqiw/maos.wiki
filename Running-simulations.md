@@ -1,5 +1,3 @@
-Introduction
-
 We assume that maos is already in the PATH so we can type `maos` to launch it.
 
 Use the following command to get the help message:
