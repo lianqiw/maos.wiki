@@ -12,8 +12,6 @@ Some benchmarking results using the TMT NFIRAOS (30 m aperture, 6 LGS, dual orde
 * Nvidia GTX 580 GPU: 0.2s per time step
 * 8x Nvidia GTX 580 GPU: 0.03s per time step
 
-Author
-
-Lianqi Wang at TMT Corporation (www.tmt.org)
+Author: Lianqi Wang at TMT International Observatory LLC (www.tmt.org)
 
 The source code can be obtained in http://github.com/lianqiw/maos
