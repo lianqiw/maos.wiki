@@ -1,12 +1,1 @@
-* [[Introduction]]
-* [[Compile the Code]]
-* [[Running simulations]]
-* [[Simulation Parameters]]
-* [[Misregistration]]
-* [[Simulation Results]]
-* [[Geometry Data]]
-* [[Telemetry Data]]
-* [[Programming Guidelines]]
-* [[Profiling MAOS]]
-* [[C Fundementals]]
-* [AO4ELT2 Paper on MAOS](https://github.com/downloads/lianqiw/files/maos_gpu.pdf)
+
